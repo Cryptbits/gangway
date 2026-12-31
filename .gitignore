@@ -1,0 +1,12 @@
+node_modules
+.next
+.env
+.env.local
+scripts/testnet/evidence/*.local.json
+scripts/testnet/evidence/*.json
+!scripts/testnet/evidence/.gitkeep
+*.tsbuildinfo
+next-env.d.ts
+test-results/
+playwright-report/
+.DS_Store

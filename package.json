@@ -1,0 +1,57 @@
+{
+  "name": "gangway",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "npm run lint && npm run typecheck && npm test && npm run build",
+    "setup": "node scripts/setup-env.mjs",
+    "preflight": "npm run testnet:diagnose && npm run testnet:discover",
+    "contracts:verify": "tsx --env-file=.env.local scripts/contracts/verify-deployment.ts",
+    "contracts:deploy-sac": "tsx --env-file=.env.local scripts/contracts/deploy-sac.ts",
+    "testnet:diagnose": "tsx --env-file=.env.local scripts/testnet/diagnose-network.ts",
+    "testnet:discover": "tsx --env-file=.env.local scripts/testnet/discover-anchor.ts",
+    "testnet:funder": "tsx --env-file=.env.local scripts/testnet/funder-deposit.ts",
+    "testnet:fund-wallet": "tsx --env-file=.env.local scripts/testnet/fund-wallet.ts",
+    "testnet:swap": "tsx --env-file=.env.local scripts/testnet/swap-asset.ts",
+    "testnet:verify": "tsx --env-file=.env.local scripts/testnet/verify-payment.ts",
+    "testnet:recover": "tsx --env-file=.env.local scripts/testnet/recover-relay.ts",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@stellar/js-xdr": "5.0.0",
+    "@stellar/stellar-sdk": "17.5.0",
+    "buffer": "6.0.3",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "smart-account-kit": "0.11.1",
+    "smol-toml": "1.9.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "^1.63.0",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "10.16.0",
+    "fake-indexeddb": "6.2.9",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.75.0",
+    "vitest": "5.1.2"
+  },
+  "overrides": {
+    "axios": "1.22.0"
+  }
+}
